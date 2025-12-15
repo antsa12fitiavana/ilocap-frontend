@@ -8,6 +8,14 @@ import {
   Brain,
   Palette,
   BarChart3,
+  Globe,
+  Users,
+  Megaphone,
+  ShoppingCart,
+  Camera,
+  Gamepad2,
+  FileText,
+  MessageSquare,
 } from "lucide-react";
 
 const Services = () => {
@@ -16,7 +24,7 @@ const Services = () => {
       icon: <Sparkles className="w-8 h-8" />,
       title: "Renforcer votre présence",
       description:
-        "Attirez plus de visibilité, plus de clients. Nous bâtissons des stratégies digitales sur mesure pour vous faire rayonner.",
+        "Attirez plus de visibilité, plus de clients. Nous bâtissons des stratégies digitales sur mesure pour vous faire rayonner, ici comme ailleurs.",
     },
     {
       icon: <Palette className="w-8 h-8" />,
@@ -43,19 +51,79 @@ const Services = () => {
       icon: <Brain className="w-6 h-6" />,
       title: "Analyse prédictive",
       description:
-        "Anticipez les évolutions de votre secteur pour guider vos choix décisifs.",
+        "Nous anticipons les évolutions de votre secteur pour guider vos choix décisifs. Notre technologie prédictive révèle les opportunités de développement inexploitées.",
     },
     {
-      icon: <Target className="w-6 h-6" />,
+      icon: <MessageSquare className="w-6 h-6" />,
       title: "Automatisation du service client",
       description:
-        "Transformez et individualisez votre assistance clientèle avec nos assistants virtuels évolués.",
+        "Transformez et individualisez votre assistance clientèle avec nos assistants virtuels évolués, plateformes engageantes et systèmes d'analyse des usages.",
     },
     {
       icon: <BarChart3 className="w-6 h-6" />,
       title: "Intégration de données",
       description:
-        "Valorisez vos données pour mieux décider et agir plus vite avec des systèmes performants.",
+        "Nous valorisons vos données pour mieux décider et agir plus vite. Nous unifions vos sources d'information et mettons en place des systèmes performants.",
+    },
+  ];
+
+  const digitalPlatforms = [
+    {
+      icon: <Globe className="w-6 h-6" />,
+      title: "Applications sur mesure",
+      description:
+        "Interfaces spécifiquement élaborées pour votre contexte professionnel : saisies intelligentes, visualisations décisionnelles, plateformes de pilotage dédiées.",
+    },
+    {
+      icon: <Users className="w-6 h-6" />,
+      title: "Extranets collaboratifs",
+      description:
+        "Plateformes collaboratives pour améliorer la communication interne et le partage d'informations. Accès sécurisé aux ressources utiles.",
+    },
+    {
+      icon: <ShoppingCart className="w-6 h-6" />,
+      title: "Commerce Digital",
+      description:
+        "Plateformes marchandes puissantes, adaptatives et focalisées sur la satisfaction client. Solutions transactionnelles, pilotage des inventaires.",
+    },
+  ];
+
+  const designContent = [
+    {
+      icon: <Palette className="w-6 h-6" />,
+      title: "Graphisme sur-mesure",
+      description:
+        "Création de visuels (bannières, réseaux sociaux, présentations, UI/UX, chartes graphiques) et illustrations spécialisées.",
+    },
+    {
+      icon: <Camera className="w-6 h-6" />,
+      title: "Contenus multimédia",
+      description:
+        "Vidéos, podcasts, animations, capsules audio, contenus rédactionnels adaptés à vos canaux.",
+    },
+    {
+      icon: <Megaphone className="w-6 h-6" />,
+      title: "Landing pages",
+      description:
+        "Pages ciblées pour convertir vos visiteurs en clients. Claires, orientées action et optimisées pour la conversion.",
+    },
+  ];
+
+  const additionalServices = [
+    {
+      icon: <Gamepad2 className="w-6 h-6" />,
+      title: "Gamification & fidélisation",
+      description: "Expériences interactives, mécaniques de fidélité, gamification.",
+    },
+    {
+      icon: <FileText className="w-6 h-6" />,
+      title: "Externalisation (BPO)",
+      description: "Qualification de fichiers, transcription, saisie de données.",
+    },
+    {
+      icon: <Target className="w-6 h-6" />,
+      title: "Publicité ciblée",
+      description: "Campagnes sur Google, Facebook, Instagram, LinkedIn.",
     },
   ];
 
@@ -99,18 +167,96 @@ const Services = () => {
         </div>
 
         {/* AI Services Section */}
-        <div className="bg-secondary/50 rounded-3xl p-8 md:p-12 animate-fade-in">
+        <div className="bg-secondary/50 rounded-3xl p-8 md:p-12 animate-fade-in mb-12">
           <div className="flex items-center gap-3 mb-8">
-            <Sparkles className="w-8 h-8 text-accent" />
+            <Brain className="w-8 h-8 text-accent" />
             <h3 className="text-3xl font-playfair font-bold text-primary">
               Solutions d'IA sur-mesure
             </h3>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
             {aiServices.map((service, index) => (
               <div
                 key={index}
                 className="bg-background rounded-2xl p-6 hover:shadow-soft transition-all duration-300"
+              >
+                <div className="text-accent mb-3">{service.icon}</div>
+                <h4 className="text-xl font-playfair font-semibold text-primary mb-2">
+                  {service.title}
+                </h4>
+                <p className="text-muted-foreground font-inter text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Digital Platforms Section */}
+        <div className="bg-background rounded-3xl p-8 md:p-12 animate-fade-in mb-12">
+          <div className="flex items-center gap-3 mb-8">
+            <Globe className="w-8 h-8 text-accent" />
+            <h3 className="text-3xl font-playfair font-bold text-primary">
+              Plateformes digitales sur-mesure
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {digitalPlatforms.map((service, index) => (
+              <div
+                key={index}
+                className="bg-gradient-hero rounded-2xl p-6 hover:shadow-soft transition-all duration-300"
+              >
+                <div className="text-accent mb-3">{service.icon}</div>
+                <h4 className="text-xl font-playfair font-semibold text-primary mb-2">
+                  {service.title}
+                </h4>
+                <p className="text-muted-foreground font-inter text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Design & Content Section */}
+        <div className="bg-secondary/50 rounded-3xl p-8 md:p-12 animate-fade-in mb-12">
+          <div className="flex items-center gap-3 mb-8">
+            <Palette className="w-8 h-8 text-accent" />
+            <h3 className="text-3xl font-playfair font-bold text-primary">
+              Conception et production de design & contenus engageants
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {designContent.map((service, index) => (
+              <div
+                key={index}
+                className="bg-background rounded-2xl p-6 hover:shadow-soft transition-all duration-300"
+              >
+                <div className="text-accent mb-3">{service.icon}</div>
+                <h4 className="text-xl font-playfair font-semibold text-primary mb-2">
+                  {service.title}
+                </h4>
+                <p className="text-muted-foreground font-inter text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Additional Services Section */}
+        <div className="bg-background rounded-3xl p-8 md:p-12 animate-fade-in mb-12">
+          <div className="flex items-center gap-3 mb-8">
+            <Zap className="w-8 h-8 text-accent" />
+            <h3 className="text-3xl font-playfair font-bold text-primary">
+              Services digitaux complets
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {additionalServices.map((service, index) => (
+              <div
+                key={index}
+                className="bg-gradient-hero rounded-2xl p-6 hover:shadow-soft transition-all duration-300"
               >
                 <div className="text-accent mb-3">{service.icon}</div>
                 <h4 className="text-xl font-playfair font-semibold text-primary mb-2">

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -15,10 +15,9 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Validation simple
+
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Erreur",
@@ -28,38 +27,69 @@ const Contact = () => {
       return;
     }
 
-    // Simulation d'envoi
-    toast({
-      title: "Message envoyé !",
-      description: "Nous vous répondrons dans les plus brefs délais.",
-    });
+    try {
+      const res = await fetch("http://127.0.0.1:8001/api/contact/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData), // {name, email, phone, message}
+      });
 
-    // Réinitialiser le formulaire
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    });
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast({
+          title: "Erreur",
+          description: data.error || "Une erreur est survenue.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "Message envoyé !",
+        description: "Nous vous répondrons dans les plus brefs délais.",
+      });
+
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch (err) {
+      toast({
+        title: "Erreur réseau",
+        description: "Impossible de contacter le serveur.",
+        variant: "destructive",
+      });
+    }
   };
+
 
   const contactInfo = [
     {
       icon: <Mail className="w-5 h-5" />,
       label: "Email",
-      value: "contact@ilocap.com",
-      href: "mailto:contact@ilocap.com",
+      value: "sales@ilocap.counseloo.com",
+      href: "mailto:sales@ilocap.counseloo.com",
     },
     {
       icon: <Phone className="w-5 h-5" />,
-      label: "Téléphone",
-      value: "+33 1 23 45 67 89",
-      href: "tel:+33123456789",
+      label: "Téléphone Madagascar",
+      value: "+261 (0) 38 89 352 28",
+      href: "tel:+261388935228",
+    },
+    {
+      icon: <Phone className="w-5 h-5" />,
+      label: "Téléphone Madagascar",
+      value: "+261 (0) 37 42 440 03",
+      href: "tel:+261374244003",
+    },
+    {
+      icon: <Globe className="w-5 h-5" />,
+      label: "Site web",
+      value: "ilocap.counseloo.com",
+      href: "https://ilocap.counseloo.com",
     },
     {
       icon: <MapPin className="w-5 h-5" />,
       label: "Adresse",
-      value: "Paris, France",
+      value: "Lot II Y 53 L, Antanimora, Bâtiment « Dina », Antananarivo 101, Madagascar",
       href: "#",
     },
   ];
@@ -77,7 +107,7 @@ const Contact = () => {
           </h2>
           <p className="text-lg text-muted-foreground font-inter max-w-2xl mx-auto">
             Prêt à transformer votre présence digitale ? Contactez-nous pour
-            discuter de vos objectifs.
+            discuter de vos objectifs. Consultation gratuite pour chaque nouveau projet.
           </p>
         </div>
 
@@ -140,7 +170,7 @@ const Contact = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    placeholder="+33 6 12 34 56 78"
+                    placeholder="+261 38 89 352 28"
                     className="bg-background border-border"
                   />
                 </div>
@@ -228,6 +258,14 @@ const Contact = () => {
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground"></span>
                     Accompagnement personnalisé
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground"></span>
+                    NIF : 6018998636 – STAT : 47190 11 2024 0 11254
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground"></span>
+                    RCS Antananarivo 2024 B 01230
                   </li>
                 </ul>
               </CardContent>
